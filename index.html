@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little World – Vansh & Vinu</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Bangers&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f7c6d6;--cream:#fff8ee;--blue:#cfe6f7;--lav:#dcd0f2;--ink:#5a3550;--bg:#fbeaf0}
+@media(prefers-color-scheme:dark){:root{--bg:#2b2033;--ink:#5a3550}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 20% 10%,var(--lav),transparent 50%),radial-gradient(circle at 80% 90%,var(--blue),transparent 50%),var(--bg);font-family:'Patrick Hand','Comic Sans MS',cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;color:#fff}
+#top{font-family:'Bangers','Impact',cursive;letter-spacing:2px;font-size:18px;text-align:center;color:#a2457a}
+@media(prefers-color-scheme:dark){#top{color:#f7c6d6}}
+#page{container-type:inline-size;aspect-ratio:210/297;height:min(82vh,calc((100vw - 16px)*1.414));background:var(--cream);border:3px solid var(--ink);border-radius:8px;box-shadow:0 10px 30px #0004;padding:2.2cqw;display:grid;gap:1.6cqw;position:relative;color:var(--ink);overflow:hidden;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateX(20px)}}
+.hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-family:'Bangers',cursive;font-size:4.2cqw;color:#c2487f;letter-spacing:.2cqw}
+.hd small{font-family:'Caveat',cursive;font-size:3.6cqw;color:var(--ink)}
+.pn{position:relative;border:.5cqw solid var(--ink);border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1cqw;min-height:0}
+.art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12cqw;text-align:center;line-height:1.05;opacity:.95;pointer-events:none;flex-wrap:wrap;gap:0 1cqw}
+.cap{position:relative;z-index:2;align-self:flex-start;background:#fff9c9;border:.3cqw solid var(--ink);padding:.4cqw .9cqw;font-size:2.7cqw;line-height:1.15;max-width:92%;box-shadow:.4cqw .4cqw 0 #0002}
+.bb{position:relative;z-index:2;display:flex;flex-direction:column;gap:.7cqw;align-items:flex-start;margin-top:auto}
+.b{display:flex;align-items:center;gap:.8cqw;max-width:96%}
+.b.N{align-self:flex-end;flex-direction:row-reverse}
+.b span{background:#fff;border:.35cqw solid var(--ink);border-radius:2.4cqw;padding:.6cqw 1.3cqw;font-size:2.9cqw;line-height:1.15}
+.b.N span{background:#ffe3ee}
+.av{width:6cqw;height:6cqw;border-radius:50%;border:.35cqw solid var(--ink);background:#fff;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:4cqw}
+.sfx{position:absolute;z-index:1;font-family:'Bangers',cursive;font-size:6cqw;color:#e0457b;text-shadow:.3cqw .3cqw 0 #fff;transform:rotate(-8deg);top:30%;right:4%}
+.end{grid-column:1/-1;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:4.2cqw;color:#c2487f;background:var(--pink);border:.4cqw dashed var(--ink);border-radius:1.5cqw;padding:.8cqw}
+.letter{grid-column:1/-1;grid-row:2/-1;overflow:auto;font-family:'Caveat',cursive;font-weight:500;font-size:4.1cqw;line-height:1.18;background:repeating-linear-gradient(#fffdf7 0 4.8cqw,#f4dbe6 4.8cqw 4.9cqw);border:.4cqw solid var(--ink);border-radius:1.2cqw;padding:2cqw 3cqw}
+.letter p{margin-bottom:1.2cqw}
+.cover{grid-column:1/-1;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2cqw;background:linear-gradient(160deg,var(--pink),var(--lav) 55%,var(--blue));border-radius:1.5cqw}
+.cover h1{font-family:'Bangers',cursive;font-size:9cqw;color:#c2487f;text-shadow:.5cqw .5cqw 0 #fff;letter-spacing:.4cqw;line-height:1}
+.cover p{font-family:'Caveat',cursive;font-size:5cqw}
+.cover .ph{display:flex;gap:2cqw}
+.cover .av{width:22cqw;height:22cqw;font-size:12cqw}
+#nav{display:flex;align-items:center;gap:10px}
+button{font-family:'Bangers',cursive;font-size:18px;letter-spacing:1px;background:#e0457b;color:#fff;border:2px solid #fff;border-radius:20px;padding:6px 18px;cursor:pointer}
+button:disabled{opacity:.4}
+#dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:46vw}
+#dots i{width:9px;height:9px;border-radius:50%;background:#fff8;cursor:pointer}
+#dots i.on{background:#e0457b;transform:scale(1.3)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="page"></div>
+<div id="nav"><button id="prev">◀ Prev</button><div id="dots"></div><button id="next">Next ▶</button></div>
+
+<script>
+/* ===== PHOTOS =====
+   Put your photos in an /images folder next to this file:
+   images/vinita.jpg  images/vansh.jpg
+   (If missing, emoji avatars are shown instead.) */
+const PHOTO={V:'images/vansh.jpg',N:'images/vinita.jpg'}, FALL={V:'👦🏽',N:'👩🏽‍🦱'};
+
+/* ===== STORY DATA =====
+   panel: [background, art(emoji), caption, [[who,text],...], sfx]
+   who: V = Vansh, N = Vinita ; g = grid areas of the page */
+const BG={sky:'linear-gradient(#cfe6f7,#fff8ee)',pink:'linear-gradient(135deg,#f7c6d6,#fff0f5)',lav:'linear-gradient(135deg,#dcd0f2,#f7e6f5)',blue:'linear-gradient(135deg,#cfe6f7,#e8f3fc)',night:'linear-gradient(#b9a6e0,#f7c6d6)',cream:'linear-gradient(135deg,#fff4dc,#ffe8ef)',grass:'linear-gradient(#cfe6f7 40%,#cdeccf 40%)'};
+const CH=[
+{t:'Chapter 1 · The Day Everything Changed',d:'28 November 2025',s:[
+ {g:"'a a''b c'",p:[
+  [BG.sky,'🏢🎈🎉','Children\'s Day celebration at the office…',[],''],
+  [BG.blue,'👗💙','Vinita: blue-and-white one-piece dress',[['N','Twinning? 😄']],''],
+  [BG.blue,'👕🤍','Vansh: blue-and-white flannel shirt',[['V','Ready!']],'']],
+  e:'Sometimes, the most beautiful stories begin on the most ordinary days.'},
+ {g:"'a a''b b''c c'",p:[
+  [BG.pink,'💙🤍👫🎈','Arriving together, matching and adorable',[['V','We match perfectly.'],['N','Obviously I planned it. 😎']],'✨'],
+  [BG.cream,'🎂🎈🎶','The celebration — laughter, smiles and stolen glances',[],''],
+  [BG.lav,'🛵🚉','After the party, Vinita drops Vansh at the railway station',[['V','Thanks for the ride.']],'']],
+  e:'Butterflies were already starting to flutter…'},
+ {g:"'a a''b c'",p:[
+  [BG.night,'🚉🌆✨💗','The station, glowing in the evening light',[],''],
+  [BG.pink,'🦋😳🦋','Nervousness, excitement… butterflies',[['V','I don\'t think I\'ll ever forget today.'],['N','Me neither.']],''],
+  [BG.lav,'🌙💕','Their FIRST KISS — soft, shy and perfect',[],'💞']],
+  e:'And just like that, everything changed.'}]},
+{t:'Chapter 2 · The Lily That Wasn\'t Quite a Lily',d:'The following Monday',s:[
+ {g:"'a b''c c'",p:[
+  [BG.cream,'🗓️😌','The weekend passed… and Monday brought another beautiful memory.',[],''],
+  [BG.grass,'🏬👨🏽‍💼','Vansh was at a client\'s place',[['V','Here she comes!']],''],
+  [BG.pink,'👩🏽‍🦱🫒🌿✨','Vinita arrives in an olive-coloured top; Vansh proudly presents a surprise',[['V','I got you a flower!'],['N','Vansh... do you even know what flower this is?']],'']],
+  e:''},
+ {g:"'a a''b c'",p:[
+  [BG.lav,'🌸🔍','CLOSE-UP: the "lily" — a flower used for puja! 🪔',[['V','Well... it\'s the thought that counts?']],'WAIT WHAT?!'],
+  [BG.pink,'😂🤣','Vinita laughs at his innocent mistake',[['N','Ahahaha! Oh Vansh!']],'HAHA'],
+  [BG.night,'💕🌸','Another kiss — flower and all',[],'💋']],
+  e:'Maybe it wasn\'t the perfect flower, but it became a perfect memory.'}]},
+{t:'Chapter 3 · Our Little Office Romance',d:'Every ordinary day',s:[
+ {g:"'a b''c c''d d'",p:[
+  [BG.cream,'🤝🙈','Holding hands secretly at the office',[['N','Shhh… no one\'s looking.']],''],
+  [BG.blue,'🪜😏','Finding excuses to go downstairs together',[['V','Chai break?'],['N','Obviously.']],''],
+  [BG.lav,'🛗💞','Taking the lift together just to spend a little extra time',[['V','Let\'s take the lift…'],['N','…slowly. 😌']],'']],
+  e:''},
+ {g:"'a a''b c''d d'",p:[
+  [BG.pink,'💻😊👀','Smiling at each other across the office',[],''],
+  [BG.cream,'⏱️💌','Stealing little moments between work',[['V','Two minutes?']],''],
+  [BG.lav,'🌼🤍','Small moments that nobody else noticed',[],''],
+  [BG.night,'🏢💖✨','An ordinary office became our favourite place',[],'']],
+  e:'Who knew an ordinary office could become our favourite place in the world?'}]},
+{t:'Chapter 4 · The Girl Who Stole the Show',d:'KBCL — Cricket League',s:[
+ {g:"'a a''b c'",p:[
+  [BG.grass,'🏏🧢🌟','Vinita in her cricket uniform — confident, fearless, unstoppable',[['N','Bring it on!']],'WHACK!'],
+  [BG.sky,'🥎🎯🎯','Nearly taking a hat-trick in one match!',[['N','Almost a hat-trick!']],'SO CLOSE!'],
+  [BG.cream,'🏟️👏👏','The crowd goes wild',[],'']],
+  e:'She wasn\'t just winning hearts. She was winning matches too.'},
+ {g:"'a a''b c'",p:[
+  [BG.cream,'🏟️🏆🎉👏','The stadium cheers — a trophy-lifting moment',[],'CHAMPION!'],
+  [BG.lav,'🥇🎯','Highest wicket-taker across both male and female categories',[],''],
+  [BG.pink,'🏆👩🏽‍🦱','Female Player of the Tournament',[['N','Thank you, thank you! 😎']],'']],
+  e:'To the girl who can light up a room and take wickets like a champion.'},
+ {g:"'a b c'",p:[
+  [BG.blue,'📱🔌','Phone on charge… the perfect cover',[['V','Phone needs charging.']],''],
+  [BG.pink,'👀🤭','Nobody is watching…',[['N','Quick!']],''],
+  [BG.lav,'💕📱','A quick, secret kiss — cutest crime ever',[],'💋']],
+  e:'Secret kiss, successfully completed. 😄'}]},
+{t:'Chapter 5 · The Little Things That Became Everything',d:'Small moments, big memories',s:[
+ {g:"'a a''b c'",p:[
+  [BG.cream,'🧇☕🍓','THE WAFFLE DATE',[['V','You have syrup on your nose.'],['N','Then you fix it. 😜']],''],
+  [BG.pink,'😆💕','Laughing and looking at each other',[],''],
+  [BG.lav,'🧇🧇','Extra waffles, always',[],'']],
+  e:''},
+ {g:"'a b''c c'",p:[
+  [BG.lav,'💐','THE FIRST GIFTS — a tiny paper bouquet, finger-sized!',[['V','Ta-da!']],''],
+  [BG.pink,'🔍💐😍','CLOSE-UP of the miniature bouquet',[['N','It\'s SO tiny! I love it!']],'AWW!'],
+  [BG.cream,'💡🥰','And a cute little lamp',[['N','My very own little lamp!']],'']],
+  e:''},
+ {g:"'a a''b c'",p:[
+  [BG.grass,'🛵🌳😱','THE ACTIVA-TREE INCIDENT',[['V','VINU! THE TREE!'],['N','I SAW IT!']],'SCREECH!!'],
+  [BG.sky,'😰🌳','Vansh: absolutely shocked',[['V','We\'re alive!?']],''],
+  [BG.pink,'😅🛵','Vinita: totally in control (mostly)',[['N','Everything is fine. 😅']],'']],
+  e:'Funny, colourful and full of personality — just like us.'}]},
+{t:'Chapter 6 · One Year, a Million Butterflies',d:'28 November 2026',s:[
+ {g:"'a a''b c'",p:[
+  [BG.night,'🌸💫🌟💗','28 November 2026 — fairy lights, flowers, stars… and us',[['V','One year, Vinu.'],['N','Ki bas bas, jyada hawa mein nahi haa!']],'💖'],
+  [BG.pink,'👫💕','Smiling and looking at each other',[],''],
+  [BG.lav,'🦋🌷','A million butterflies',[],'']],
+  e:'365 days · countless memories · a million butterflies'},
+ {g:"'a b c''d e f'",p:[
+  [BG.pink,'💋','First kiss',[],''],[BG.cream,'🫒🌸','Olive top & puja flower',[],''],[BG.lav,'🤝','Office hand-holding',[],''],
+  [BG.cream,'🏆','Cricket trophy',[],''],[BG.pink,'🧇','Waffle date',[],''],[BG.blue,'💐','Tiny paper bouquet',[],'']],
+  e:'And so many laughs and little adventures in between.'},
+ {letter:1}]}
+];
+const LETTER=`<p>Dear Vinu,</p>
+<p>One year ago, I had no idea that one Children's Day celebration would turn into something so beautiful.</p>
+<p>From matching outfits to our first kiss, from that questionable puja flower to our little office adventures, from your cricket victories to our waffle dates — every little moment has become a part of my favourite story.</p>
+<p>You have this incredible ability to light up an entire room. You make people smile, you make ordinary days special, and you make life feel a little more beautiful.</p>
+<p>I hope you never stop being the girl who laughs loudly, dreams big, steals the spotlight and tells me not to get too carried away.</p>
+<p>One year down. A lifetime of chapters to go.</p>
+<p>I love you, Vinu.</p>
+<p>Yours,<br>Vansh ❤️</p>`;
+
+/* ===== ENGINE ===== */
+const slides=[{cover:1}];
+CH.forEach((c,ci)=>c.s.forEach((s,si)=>slides.push({...s,c,ci,si,n:c.s.length})));
+let i=0;const $=q=>document.querySelector(q);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const av=w=>`<img class="av" src="${PHOTO[w]}" alt="" onerror="this.outerHTML='<div class=\\'av\\'>${FALL[w]}</div>'">`;
+function render(){
+  const s=slides[i],P=$('#page');P.style.animation='none';P.offsetWidth;P.style.animation='';
+  if(s.cover){
+    P.style.gridTemplate='1fr/1fr';
+    P.innerHTML=`<div class="cover"><div class="ph">${av('V')}${av('N')}</div><h1>OUR LITTLE WORLD</h1><h1 style="font-size:6cqw">VANSH & VINU</h1><p>A story of 365 days, countless memories<br>and a million butterflies. 🦋</p><p style="font-size:3.6cqw">Celebrating one year · 28 November 2026</p></div>`;
+    $('#top').textContent='Tap Next ▶ to begin';
+  }else{
+    $('#top').textContent=`${s.c.t.split(' · ')[0]} · Page ${s.si+1} of ${s.n}`;
+    let h=`<div class="hd"><span>${esc(s.c.t.split(' · ')[1])}</span><small>${esc(s.c.d)}</small></div>`;
+    if(s.letter){
+      P.style.gridTemplate='auto 1fr/1fr';
+      h+=`<div class="letter">${LETTER}</div>`;
+    }else{
+      const names='abcdef';
+      const rows=s.g.match(/'[^']*'/g).map(r=>r.replace(/'/g,''));
+      const cols=rows[0].trim().split(/\s+/).length;
+      P.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+      P.style.gridTemplateAreas=`'${new Array(cols).fill('hd').join(' ')}' ${rows.map(r=>`'${r}'`).join(' ')}${s.e?` '${new Array(cols).fill('en').join(' ')}'`:''}`;
+      P.style.gridTemplateRows=`auto ${rows.map(()=>'1fr').join(' ')}${s.e?' auto':''}`;
+      h=h.replace('class="hd"','class="hd" style="grid-area:hd"');
+      s.p.forEach((p,k)=>{
+        h+=`<div class="pn" style="grid-area:${names[k]};background:${p[0]}"><div class="art" style="font-size:${rows.length>2||s.p.length>4?8:12}cqw">${p[1]}</div>${p[4]?`<div class="sfx">${p[4]}</div>`:''}<div class="cap">${esc(p[2])}</div><div class="bb">${p[3].map(b=>`<div class="b ${b[0]}">${av(b[0])}<span>${esc(b[1])}</span></div>`).join('')}</div></div>`;
+      });
+      if(s.e)h+=`<div class="end" style="grid-area:en">${esc(s.e)}</div>`;
+    }
+    P.innerHTML=h;
+  }
+  $('#prev').disabled=i==0;$('#next').disabled=i==slides.length-1;
+  document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k==i));
+}
+slides.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>{i=k;render()};$('#dots').appendChild(d)});
+const go=d=>{i=Math.max(0,Math.min(slides.length-1,i+d));render()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(d<0?1:-1)});
+render();
+</script>
+</body>
+</html>
